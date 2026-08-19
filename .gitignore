@@ -10,3 +10,9 @@
 /httpRequests/
 .idea/
 *.iml
+
+# Maven
+target/
+
+# Local environment overrides
+.env
