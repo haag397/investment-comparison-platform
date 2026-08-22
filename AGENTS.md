@@ -299,9 +299,10 @@ Use configuration/environment variables for secrets.
 
 Never commit secrets to the repository.
 
-Real providers and endpoints remain `TBD` until accuracy, stability, coverage,
-rate limits, and terms are verified and recorded in `docs/DATA-SOURCES.md`.
-Do not invent or assume a provider.
+Real providers and endpoints may be used only after accuracy, stability,
+coverage, rate limits, and terms are reviewed and recorded in
+`docs/DATA-SOURCES.md`. That registry contains the current selections and any
+licensing or data-definition conditions. Do not invent or assume a provider.
 
 Provider clients use a 3-second connection timeout and a 5-second response
 timeout. Retry at most once for temporary failures, timeouts, and HTTP 5xx;
@@ -526,8 +527,8 @@ reports Rial, normalize with `Toman = Rial / 10`. Do not equate USDT/Toman with
 USD/Toman unless it is explicitly approved and documented as a proxy.
 
 Cryptocurrency daily prices are UTC daily closes. Gold and exchange-rate values
-use the selected provider's daily reference definition, which remains `TBD`
-until the provider is approved.
+use the selected provider's daily reference definitions recorded in
+`docs/DATA-SOURCES.md`.
 
 Each market-data input independently carries `requestedDate`, `effectiveDate`,
 `provider`, `priceType`, and `providerTimezone`. Do not collapse asset-price and

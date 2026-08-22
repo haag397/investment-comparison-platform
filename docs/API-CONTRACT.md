@@ -32,7 +32,7 @@ The operation calculates a result for all of `TOMAN`, `BTC`, `ETH`, `SOL`, and
 | Field | Type | Rules |
 | --- | --- | --- |
 | `amount` | string | Digits only; positive whole Toman; maximum `1000000000000000` |
-| `startDate` | string | Gregorian ISO-8601 date `YYYY-MM-DD`; not future; not earlier than configured minimum |
+| `startDate` | string | Gregorian ISO-8601 date `YYYY-MM-DD`; not future; not earlier than configured minimum (default `2020-05-11`) |
 | `endDate` | string | Gregorian ISO-8601 date `YYYY-MM-DD`; after start; not future; range at most 10 years |
 
 Dates are interpreted in `Asia/Tehran`.
@@ -68,30 +68,30 @@ HTTP `200 OK`
           "assetStart": {
             "requestedDate": "2025-08-19",
             "effectiveDate": "2025-08-19",
-            "provider": "TBD",
+            "provider": "COINGECKO",
             "priceType": "DAILY_CLOSE",
             "providerTimezone": "UTC"
           },
           "assetEnd": {
             "requestedDate": "2026-08-19",
             "effectiveDate": "2026-08-19",
-            "provider": "TBD",
+            "provider": "COINGECKO",
             "priceType": "DAILY_CLOSE",
             "providerTimezone": "UTC"
           },
           "exchangeRateStart": {
             "requestedDate": "2025-08-19",
             "effectiveDate": "2025-08-19",
-            "provider": "TBD",
-            "priceType": "TBD",
-            "providerTimezone": "TBD"
+            "provider": "NAVASAN",
+            "priceType": "DAILY_CLOSE",
+            "providerTimezone": "Asia/Tehran"
           },
           "exchangeRateEnd": {
             "requestedDate": "2026-08-19",
             "effectiveDate": "2026-08-19",
-            "provider": "TBD",
-            "priceType": "TBD",
-            "providerTimezone": "TBD"
+            "provider": "NAVASAN",
+            "priceType": "DAILY_CLOSE",
+            "providerTimezone": "Asia/Tehran"
           }
         }
       }
@@ -111,7 +111,8 @@ HTTP `200 OK`
 
 The example abbreviates the results array; a successful response always
 contains all five supported assets. Market values in the example are
-illustrative and do not identify or imply a provider.
+illustrative. Provider names show the selected adapters but do not claim that
+the illustrated values came from a real request.
 
 All financial and decimal values are JSON strings. `rank` is an integer. Dates
 are ISO-8601 `YYYY-MM-DD` strings. Effective date fields identify the actual
@@ -168,6 +169,10 @@ exceptions must not be exposed.
 | `404` | No acceptable historical value exists inside the configured fallback window | `HISTORICAL_PRICE_NOT_FOUND`, `EXCHANGE_RATE_NOT_FOUND`, `HISTORICAL_DATA_NOT_FOUND` |
 | `502` | A provider responded but its response was invalid or an upstream 5xx persisted after retry | `MARKET_DATA_PROVIDER_ERROR` |
 | `503` | Market-data service is temporarily unavailable, including exhausted timeout/retry | `MARKET_DATA_SERVICE_UNAVAILABLE` |
+
+Missing provider credentials or an unset `NAVASAN_VALUE_UNIT` also produce
+`503 MARKET_DATA_SERVICE_UNAVAILABLE`. Startup and health do not require these
+credentials; a complete comparison does.
 
 Validation failures may include field-level entries in `details`. Historical
 data failures must identify the unavailable series and requested date wherever
