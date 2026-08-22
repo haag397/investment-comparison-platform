@@ -1,0 +1,6 @@
+target/*
+!target/investment-hindsight-0.0.1-SNAPSHOT.jar
+.git
+.idea
+.env
+*.iml

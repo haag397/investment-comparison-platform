@@ -14,6 +14,27 @@ spring:
     enabled: true
     locations: classpath:db/migration
 
+market-data:
+  earliest-supported-date: ${MARKET_DATA_EARLIEST_DATE:2020-05-11}
+
+provider-http:
+  connect-timeout: ${PROVIDER_CONNECT_TIMEOUT:3s}
+  read-timeout: ${PROVIDER_READ_TIMEOUT:5s}
+  max-attempts: 2
+
+providers:
+  coingecko:
+    base-url: ${COINGECKO_BASE_URL:https://pro-api.coingecko.com/api/v3}
+    api-key: ${COINGECKO_API_KEY:}
+  twelve-data:
+    base-url: ${TWELVE_DATA_BASE_URL:https://api.twelvedata.com}
+    api-key: ${TWELVE_DATA_API_KEY:}
+  navasan:
+    base-url: ${NAVASAN_BASE_URL:https://api.navasan.tech}
+    api-key: ${NAVASAN_API_KEY:}
+    item: ${NAVASAN_ITEM:usd_sell}
+    value-unit: ${NAVASAN_VALUE_UNIT:}
+
 springdoc:
   api-docs:
     path: /v3/api-docs

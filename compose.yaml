@@ -1,4 +1,23 @@
 services:
+  app:
+    build:
+      context: .
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-investment_hindsight}
+      DB_USERNAME: ${POSTGRES_USER:-investment_hindsight}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-investment_hindsight}
+      COINGECKO_API_KEY: ${COINGECKO_API_KEY:-}
+      TWELVE_DATA_API_KEY: ${TWELVE_DATA_API_KEY:-}
+      NAVASAN_API_KEY: ${NAVASAN_API_KEY:-}
+      NAVASAN_VALUE_UNIT: ${NAVASAN_VALUE_UNIT:-}
+      MARKET_DATA_EARLIEST_DATE: ${MARKET_DATA_EARLIEST_DATE:-2020-05-11}
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
   postgres:
     image: postgres:16-alpine
     environment:
